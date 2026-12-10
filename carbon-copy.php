@@ -9,7 +9,7 @@ License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Requires at least: 5.4
 Tested up to: 7.3
-Version: 1.3.7
+Version: 1.3.8
 
 This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -66,6 +66,7 @@ function carbon_copy_deactivation_cleaner()
 		delete_option( 'carbon_copy_copycomments' );
 		delete_option( 'carbon_copy_copymenuorder' );
 
+		delete_option( 'carbon_copy_admin_slug_column' );
 		delete_option( 'carbon_copy_widgets_classic' );
 		delete_option( 'carbon_copy_widgets' );
 		delete_option( 'carbon_copy_menus' );

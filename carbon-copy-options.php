@@ -31,6 +31,7 @@ function carbon_copy_register_settings()
 	register_setting( 'carbon_copy_group', 'carbon_copy_copycomments' );
 	register_setting( 'carbon_copy_group', 'carbon_copy_copymenuorder' );
 
+	register_setting( 'carbon_copy_group', 'carbon_copy_admin_slug_column' );
 	register_setting( 'carbon_copy_group', 'carbon_copy_widgets_classic' );
 	register_setting( 'carbon_copy_group', 'carbon_copy_widgets' );
 	register_setting( 'carbon_copy_group', 'carbon_copy_menus' );
@@ -164,7 +165,11 @@ jQuery( function()
 	<h3>Others</h3>
 
 	<label>
-		<input type="checkbox" name="carbon_copy_widgets_classic" value="1" <?php if( get_option( 'carbon_copy_widgets_classic' ) == 1 ) echo 'checked="checked"'; ?> /><strong><?php esc_html_e( "Classic Widgets:", 'default' ); ?></strong> <?php esc_html_e( "Disables Widget Block Editor Management", 'default' ); ?>
+		<input type="checkbox" name="carbon_copy_admin_slug_column" value="1" <?php if( get_option( 'carbon_copy_admin_slug_column' ) == 1 ) echo 'checked="checked"'; ?> /><strong><?php esc_html_e( "Display Admin Slug Column:", 'default' ); ?></strong> <?php esc_html_e( "Adds the URL path to the admin columns on all post type edit screens.", 'default' ); ?>
+	</label><br />
+
+	<label>
+		<input type="checkbox" name="carbon_copy_widgets_classic" value="1" <?php if( get_option( 'carbon_copy_widgets_classic' ) == 1 ) echo 'checked="checked"'; ?> /><strong><?php esc_html_e( "Classic Widgets:", 'default' ); ?></strong> <?php esc_html_e( "Disables Widget Block Editor Management.", 'default' ); ?>
 	</label><?php if( get_option( 'carbon_copy_widgets_classic' ) == 1 ) echo ' | <a href="widgets.php" title="Opens Widgets page in New Window" target="_blank">Widgets Page</a>'; ?><br />
 
 	<label>

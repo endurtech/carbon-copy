@@ -5,7 +5,7 @@ Donations: https://endurtech.com/give-thanks/
 Tags: duplicate page, duplicate post, copy page, copy post, copy menu
 Requires WP: 5.4  
 Tested to: 7.3  
-Stable tag: 1.3.7  
+Stable tag: 1.3.8  
 License: GPLv3 or later  
 
 ## Description
@@ -30,6 +30,7 @@ Find this free plugin useful? Please support my work on this plugin by [sending 
 * On any given Post/Page edit screen, click on 'Copy to new draft' above "Cancel"/"Move to trash" or in the admin bar. 
 * While viewing a post as a logged in user, you can click on 'Copy to new draft' from the admin bar.
 * Developers can use a **template tag**, for use in your theme to clone your posts/pages from the front-end.
+* Display the URL path/slug to the admin columns on all post type edit screens.
 * Quickly and easily create a copy of any widget with a single click.
 * NEW Option to disable the block editor from managing widgets in the Gutenberg plugin and from managing widgets.
 * Copy and rename entire navigational menus using Appearance > Carbon Copy Menu.
@@ -54,11 +55,15 @@ Use the Add New Plugin feature within your WordPress site and search for "Carbon
 
 ## Changelog
 
+* 1.3.8 (2026-12-10)
+  * Added ability to display the URL path/slug to the admin columns on all post type edit screens.
+  * Thanks to [Chuck Reynolds](https://chuckreynolds.com) for the original [Admin Slug Column plugin](https://github.com/chuckreynolds/Admin-Slug-Column).
+
 * 1.3.7 (2026-12-09)
   * Security: copy actions (bulk, row link, edit screen, admin bar) now require the user to be able to edit the item being copied.
   * Security: attachments can no longer be copied; a copy shared the original's file, so deleting it removed the original's file.
   * Behavior Change: Contributors and Authors who have the copy permission can no longer copy other users' posts. Editors and Administrators work as before.
-  * Thanks to [kta1kri](https://github.com/kta1kri) for responsibly reporting this security issue.
+  * Special thanks to [kta1kri](https://github.com/kta1kri) for responsibly reporting this security issue.
 
 * 1.3.6 (2026-01-05)
   * Tested against WordPress 6.9
