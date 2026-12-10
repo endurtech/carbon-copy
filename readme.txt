@@ -5,7 +5,7 @@ Tags: duplicate page, duplicate post, copy page, copy post, copy menu
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Requires at least: 5.4
-Tested up to: 6.10
+Tested up to: 7.3
 Stable tag: 1.3.7
 
 Copy pages, posts, menus quickly and conveniently.

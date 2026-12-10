@@ -4,7 +4,7 @@ Contributors: Manny Rodrigues
 Donations: https://endurtech.com/give-thanks/  
 Tags: duplicate page, duplicate post, copy page, copy post, copy menu
 Requires WP: 5.4  
-Tested to: 6.10  
+Tested to: 7.3  
 Stable tag: 1.3.7  
 License: GPLv3 or later  
 
@@ -60,7 +60,7 @@ Use the Add New Plugin feature within your WordPress site and search for "Carbon
   * Behavior Change: Contributors and Authors who have the copy permission can no longer copy other users' posts. Editors and Administrators work as before.
   * Thanks to [kta1kri](https://github.com/kta1kri) for responsibly reporting this security issue.
 
-* 1.3.6 (2026-01-05) =
+* 1.3.6 (2026-01-05)
   * Tested against WordPress 6.9
 
 * 1.3.5 (2024-12-31)
