@@ -387,7 +387,7 @@ function carbon_copy_custom_box_html( $post )
 // Add link to action list for 'post_row_actions'
 function carbon_copy_make_duplicate_link_row( $actions, $post )
 {
-	if( carbon_copy_is_current_user_allowed_to_copy() && carbon_copy_is_post_type_enabled( $post->post_type ) )
+	if( carbon_copy_can_copy_post( $post ) )
 	{
 		$title = _draft_or_post_title( $post );
 
@@ -407,7 +407,7 @@ function carbon_copy_add_carbon_copy_button()
 	{
 		$id = intval( $_GET['post'] );
 		$post = get_post( $id );
-		if( carbon_copy_is_current_user_allowed_to_copy() && carbon_copy_is_post_type_enabled( $post->post_type ) )
+		if( carbon_copy_can_copy_post( $post ) )
 		{
 ?>
 <div id="duplicate-action">
@@ -460,6 +460,11 @@ function carbon_copy_save_as_new_post( $status = '' )
 	// Copy and insert post
 	if( isset( $post ) && $post != null )
 	{
+		if( ! carbon_copy_can_copy_post( $post ) )
+		{
+			wp_die( esc_html__( 'You are not allowed to copy this item.', 'carbon-copy' ), 403 );
+		}
+
 		$post_type = $post->post_type;
 		$new_id = carbon_copy_create_duplicate( $post, $status );
 		
@@ -560,6 +565,8 @@ function carbon_copy_copy_post_meta_info( $new_id, $post )
 	}	
 	$meta_blacklist[] = '_edit_lock'; // edit lock
 	$meta_blacklist[] = '_edit_last'; // edit lock
+	$meta_blacklist[] = '_wp_attached_file'; // never share an attachment's file on disk
+	$meta_blacklist[] = '_wp_attachment_metadata';
 	if( get_option( 'carbon_copy_copytemplate' ) == 0 )
 	{
 		$meta_blacklist[] = '_wp_page_template';
@@ -685,6 +692,8 @@ function carbon_copy_copy_children( $new_id, $post, $status = '' )
 	{
 		if( $child->post_type == 'attachment' )
 			continue;
+		if( ! current_user_can( 'edit_post', $child->ID ) )
+			continue;
 		carbon_copy_create_duplicate( $child, $status, $new_id );
 	}
 }
@@ -734,7 +743,7 @@ function carbon_copy_create_duplicate( $post, $status = '', $parent_id = '' )
 {
 	do_action( 'carbon_copy_pre_copy' );
 
-	if( ! carbon_copy_is_post_type_enabled( $post->post_type ) && $post->post_type != 'attachment' )
+	if( ! carbon_copy_is_post_type_enabled( $post->post_type ) || 'attachment' == $post->post_type )
 		wp_die( esc_html__( 'Copy features for this post type are not enabled in options page', 'carbon-copy' ) );
 
 	$new_post_status = ( empty( $status ) )? $post->post_status : $status;
@@ -931,7 +940,8 @@ function carbon_copy_action_handler( $redirect_to, $doaction, $post_ids )
 	foreach( $post_ids as $post_id )
 	{
 		$post = get_post( $post_id );
-		if( ! empty( $post ) )
+		// Skip anything the current user may not copy: not editable by them, attachment, or disabled post type
+		if( ! empty( $post ) && carbon_copy_can_copy_post( $post ) )
 		{
 			if( get_option( 'carbon_copy_copychildren' ) != 1
 				|| ! is_post_type_hierarchical( $post->post_type )

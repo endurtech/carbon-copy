@@ -13,6 +13,21 @@ function carbon_copy_is_post_type_enabled( $post_type )
 			$carbon_copy_types_enabled = array( $carbon_copy_types_enabled );
 	return in_array( $post_type, $carbon_copy_types_enabled );
 }
+// Per-item copy permission check: user may copy, post type is enabled, user can edit this item.
+// Attachments are never copyable: a copy would share the original's file on disk.
+function carbon_copy_can_copy_post( $post )
+{
+	$post = get_post( $post );
+	if( empty( $post ) )
+		return false;
+	if( 'attachment' == $post->post_type )
+		return false;
+	if( ! carbon_copy_is_current_user_allowed_to_copy() )
+		return false;
+	if( ! carbon_copy_is_post_type_enabled( $post->post_type ) )
+		return false;
+	return current_user_can( 'edit_post', $post->ID );
+}
 // Wrapper for optoin 'carbon_copy_create_user_level'
 function carbon_copy_get_copy_user_level()
 {
@@ -29,13 +44,10 @@ function carbon_copy_get_copy_user_level()
 */
 function carbon_copy_get_clone_post_link( $id = 0, $context = 'display', $draft = true )
 {
-	if( ! carbon_copy_is_current_user_allowed_to_copy() )
-		return;
-	
 	if( ! $post = get_post( $id ) )
 		return;
 	
-	if( ! carbon_copy_is_post_type_enabled( $post->post_type ) )
+	if( ! carbon_copy_can_copy_post( $post ) )
 		return;
 	
 	if( $draft )
@@ -180,9 +192,8 @@ function carbon_copy_admin_bar_render()
 	{
 		if( ! empty( $current_object->post_type )
 			&& ( $post_type_object = get_post_type_object( $current_object->post_type ) )
-			&& carbon_copy_is_current_user_allowed_to_copy()
-			&& ( $post_type_object->show_ui || 'attachment' == $current_object->post_type )
-			&& ( carbon_copy_is_post_type_enabled($current_object->post_type ) ) )
+			&& $post_type_object->show_ui
+			&& carbon_copy_can_copy_post( $current_object ) )
 		{
 			$wp_admin_bar->add_menu( array(
 	        	'id' => 'new_draft',
@@ -196,8 +207,7 @@ function carbon_copy_admin_bar_render()
 		$id = intval( $_GET['post'] );
 		$post = get_post( $id );
 		if( ! is_null( $post ) 
-			&& carbon_copy_is_current_user_allowed_to_copy()
-			&& carbon_copy_is_post_type_enabled( $post->post_type ) )
+			&& carbon_copy_can_copy_post( $post ) )
 		{
 			$wp_admin_bar->add_menu( array(
 				'id' => 'new_draft',

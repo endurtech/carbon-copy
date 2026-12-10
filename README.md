@@ -5,7 +5,7 @@ Donations: https://endurtech.com/give-thanks/
 Tags: duplicate page, duplicate post, copy page, copy post, copy menu
 Requires WP: 5.4  
 Tested to: 6.10  
-Stable tag: 1.3.6  
+Stable tag: 1.3.7  
 License: GPLv3 or later  
 
 ## Description
@@ -53,6 +53,12 @@ Use the Add New Plugin feature within your WordPress site and search for "Carbon
 6. Carbon Copy Settings > Options.
 
 ## Changelog
+
+* 1.3.7 (2026-12-09)
+  * Security: copy actions (bulk, row link, edit screen, admin bar) now require the user to be able to edit the item being copied.
+  * Security: attachments can no longer be copied; a copy shared the original's file, so deleting it removed the original's file.
+  * Behavior Change: Contributors and Authors who have the copy permission can no longer copy other users' posts. Editors and Administrators work as before.
+  * Thanks to [kta1kri](https://github.com/kta1kri) for responsibly reporting this security issue.
 
 * 1.3.6 (2026-01-05) =
   * Tested against WordPress 6.9
