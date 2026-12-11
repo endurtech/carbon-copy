@@ -32,6 +32,7 @@ function carbon_copy_register_settings()
 	register_setting( 'carbon_copy_group', 'carbon_copy_copymenuorder' );
 
 	register_setting( 'carbon_copy_group', 'carbon_copy_admin_slug_column' );
+	register_setting( 'carbon_copy_group', 'carbon_copy_keyboard_save' );
 	register_setting( 'carbon_copy_group', 'carbon_copy_widgets_classic' );
 	register_setting( 'carbon_copy_group', 'carbon_copy_widgets' );
 	register_setting( 'carbon_copy_group', 'carbon_copy_menus' );
@@ -166,6 +167,10 @@ jQuery( function()
 
 	<label>
 		<input type="checkbox" name="carbon_copy_admin_slug_column" value="1" <?php if( get_option( 'carbon_copy_admin_slug_column' ) == 1 ) echo 'checked="checked"'; ?> /><strong><?php esc_html_e( "Display Admin Slug Column:", 'default' ); ?></strong> <?php esc_html_e( "Adds the URL path to the admin columns on all post type edit screens.", 'default' ); ?>
+	</label><br />
+
+	<label>
+		<input type="checkbox" name="carbon_copy_keyboard_save" value="1" <?php if( get_option( 'carbon_copy_keyboard_save' ) == 1 ) echo 'checked="checked"'; ?> /><strong><?php esc_html_e( "Keyboard Saves:", 'default' ); ?></strong> <?php esc_html_e( "Naturally save posts, pages, theme and plugin files by pressing CTRL+S (or CMD+S on Mac).", 'default' ); ?>
 	</label><br />
 
 	<label>

@@ -139,6 +139,7 @@ function carbon_copy_plugin_upgrade()
 	add_option( 'carbon_copy_copymenuorder', '0' );
 
 	add_option( 'carbon_copy_admin_slug_column', '0' );
+	add_option( 'carbon_copy_keyboard_save', '0' );
 	add_option( 'carbon_copy_widgets_classic', '0' );
 	add_option( 'carbon_copy_widgets', '0' );
 	add_option( 'carbon_copy_menus', '0' );
@@ -978,12 +979,12 @@ function carbon_copy_has_ancestors_marked( $post, $post_ids )
 $carbon_copy_admin_slug_column_init = get_option( 'carbon_copy_admin_slug_column' );
 if( $carbon_copy_admin_slug_column_init == '1' )
 {
-	add_action( 'plugins_loaded', function() { new CCAdminSlugColumn(); } );
+	add_action( 'plugins_loaded', function() { new ccAdminSlugColumn(); } );
 }
-// Class CCAdminSlugColumn
-class CCAdminSlugColumn
+// Class ccAdminSlugColumn
+class ccAdminSlugColumn
 {
-	// Constructor for CCAdminSlugColumn Class
+	// Constructor for ccAdminSlugColumn Class
 	public function __construct()
 	{
 		add_action( 'current_screen', [ $this, 'init' ] );
@@ -1081,6 +1082,25 @@ class CCAdminSlugColumn
 		$post_slug = str_replace( home_url(), '', $permalink );
 		echo esc_html( urldecode( $post_slug ) );
 	}
+}
+
+// Carbon Copy Keyboard Save
+// Special thanks to Mattia Trapani (zupolgec), Ron Valstar (sjeiti) for their original Save with Keyboard plugin (https://wordpress.org/plugins/save-with-keyboard/)
+$carbon_copy_keyboard_save_init = get_option( 'carbon_copy_keyboard_save' );
+if( $carbon_copy_keyboard_save_init == '1' )
+{
+	add_action( 'admin_enqueue_scripts', 'ccKeyboardSaveEnqueue' );
+}
+// carbon_copy_keyboard_save_enqueue
+function ccKeyboardSaveEnqueue()
+{
+	// Register script
+	wp_register_script( 'ccks_js', plugin_dir_url(__FILE__) . 'carbon-copy-keyboard-save.min.js', array('jquery'), CARBON_COPY_CURRENT_VERSION );
+	// Localize script
+	$translationArray = array( 'tooltipText' => __( 'Press $SHORTCUT$ to save.', 'save-with-keyboard' ) );
+	wp_localize_script( 'ccks_js', 'SaveWithKeyboard', $translationArray );
+	// Enqueue script
+	wp_enqueue_script( 'ccks_js' );
 }
 
 // Carbon Copy Restore Classic Widgets

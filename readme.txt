@@ -6,7 +6,7 @@ License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Requires at least: 5.4
 Tested up to: 7.3
-Stable tag: 1.3.8
+Stable tag: 1.3.9
 
 Copy pages, posts, menus quickly and conveniently.
 
@@ -33,6 +33,7 @@ Find this free plugin useful? Please support my work on this plugin by [sending 
 * While viewing a post as a logged in user, you can click on 'Copy to new draft' from the admin bar.
 * Developers can use a **template tag**, for use in your theme to clone your posts/pages from the front-end.
 * Display the URL path/slug to the admin columns on all post type edit screens.
+* Naturally save posts, pages, theme and plugin files by pressing CTRL+S (or CMD+S on Mac).
 * Quickly and easily create a copy of any widget with a single click.
 * NEW Option to disable the block editor from managing widgets in the Gutenberg plugin and from managing widgets.
 * Copy and rename entire navigational menus using Appearance > Carbon Copy Menu.
@@ -56,6 +57,10 @@ Use the Add New Plugin feature within your WordPress site and search for "Carbon
 6. Carbon Copy Settings > Options.
 
 == Changelog ==
+
+= 1.3.9 (2026-12-10) =
+* Added ability to naturally save posts, pages, theme and plugin files by pressing Ctrl+S (or Cmd+S on Mac).
+* Thanks to Mattia Trapani (zupolgec), Ron Valstar (sjeiti) for their original [Save with Keyboard](https://wordpress.org/plugins/save-with-keyboard/) plugin.
 
 = 1.3.8 (2026-12-10) =
 * Added ability to display the URL path/slug to the admin columns on all post type edit screens.
